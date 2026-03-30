@@ -1,0 +1,28 @@
+{
+  "name": "notification-template-builder",
+  "version": "1.0.0",
+  "description": "CLI tool for building, validating, and submitting email notification templates",
+  "main": "dist/index.js",
+  "bin": {
+    "ntb": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "keywords": [
+    "email",
+    "template",
+    "notification",
+    "cli"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "yaml": "^2.3.4"
+  }
+}

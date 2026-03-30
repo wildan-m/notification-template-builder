@@ -1,0 +1,191 @@
+version: "1.0"
+
+templates:
+  - id: order_confirmation
+    name: Order Confirmation
+    category: TRANSACTIONAL
+    subject: "Your order #{{order_id}} has been confirmed"
+    header:
+      preheader: "Thank you for your purchase, {{name}}!"
+      logoUrl: "https://cdn.example.com/logo.png"
+    body:
+      greeting: "Hi {{name}},"
+      content: >-
+        Your order #{{order_id}} has been confirmed and is being processed.
+        We will notify you once your items have shipped.
+
+        Order total: {{currency}}{{total_amount}}
+        Estimated delivery: {{delivery_date}}
+
+        If you have any questions about your order, please contact our
+        support team.
+      callToAction:
+        text: "Track Your Order"
+        url: "https://shop.example.com/orders/{{order_id}}"
+    footer:
+      companyName: "Acme Commerce Inc."
+      address: "123 Market Street, San Francisco, CA 94105"
+    variables:
+      - name: name
+        required: true
+      - name: order_id
+        required: true
+      - name: currency
+        required: false
+        defaultValue: "$"
+      - name: total_amount
+        required: true
+      - name: delivery_date
+        required: true
+
+  - id: welcome_series_1
+    name: Welcome Email
+    category: MARKETING
+    subject: "Welcome to {{company_name}}, {{first_name}}!"
+    header:
+      preheader: "Here's everything you need to get started"
+      logoUrl: "https://cdn.example.com/logo.png"
+    body:
+      greeting: "Hey {{first_name}},"
+      content: >-
+        Welcome aboard! We're excited to have you join {{company_name}}.
+
+        Here are a few things you can do right away:
+        - Complete your profile
+        - Explore our product catalog
+        - Set your notification preferences
+
+        As a new member, you get {{discount_percent}}% off your first order.
+        Use code {{promo_code}} at checkout.
+      callToAction:
+        text: "Get Started"
+        url: "https://app.example.com/onboarding"
+    footer:
+      companyName: "Acme Commerce Inc."
+      address: "123 Market Street, San Francisco, CA 94105"
+      unsubscribeUrl: "https://app.example.com/unsubscribe?token={{unsub_token}}"
+      unsubscribeText: "Unsubscribe from marketing emails"
+    variables:
+      - name: first_name
+        required: true
+      - name: company_name
+        required: false
+        defaultValue: "Acme"
+      - name: discount_percent
+        required: true
+      - name: promo_code
+        required: true
+      - name: unsub_token
+        required: true
+
+  - id: password_reset
+    name: Password Reset
+    category: TRANSACTIONAL
+    subject: "Reset your password"
+    header:
+      preheader: "A password reset was requested for your account"
+    body:
+      greeting: "Hello {{username}},"
+      content: >-
+        We received a request to reset the password for your account.
+        Click the button below to set a new password. This link will
+        expire in {{expiry_minutes}} minutes.
+
+        If you did not request a password reset, you can safely ignore
+        this email. Your password will remain unchanged.
+    footer:
+      companyName: "Acme Commerce Inc."
+      address: "123 Market Street, San Francisco, CA 94105"
+    variables:
+      - name: username
+        required: true
+      - name: expiry_minutes
+        required: false
+        defaultValue: "30"
+
+  - id: system_alert
+    name: System Alert Notification
+    category: ALERT
+    subject: "[{{severity}}] {{alert_title}}"
+    header:
+      preheader: "Action may be required"
+    body:
+      greeting: "Attention {{recipient_name}},"
+      content: >-
+        A {{severity}} alert has been triggered for service {{service_name}}.
+
+        Details:
+        {{alert_message}}
+
+        Triggered at: {{timestamp}}
+        Affected region: {{region}}
+
+        Please review and take appropriate action.
+      callToAction:
+        text: "View Dashboard"
+        url: "https://dashboard.example.com/alerts/{{alert_id}}"
+    footer:
+      companyName: "Acme DevOps"
+      address: "123 Market Street, San Francisco, CA 94105"
+    variables:
+      - name: severity
+        required: true
+      - name: alert_title
+        required: true
+      - name: recipient_name
+        required: true
+      - name: service_name
+        required: true
+      - name: alert_message
+        required: true
+      - name: timestamp
+        required: true
+      - name: region
+        required: false
+        defaultValue: "us-east-1"
+      - name: alert_id
+        required: true
+
+  - id: weekly_digest
+    name: Weekly Activity Digest
+    category: MARKETING
+    subject: "Your weekly digest for {{week_start}} - {{week_end}}"
+    header:
+      preheader: "Here's what happened this week"
+      logoUrl: "https://cdn.example.com/logo.png"
+    body:
+      greeting: "Hi {{name}},"
+      content: >-
+        Here's your activity summary for the week of
+        {{week_start}} to {{week_end}}:
+
+        - New orders: {{order_count}}
+        - Items shipped: {{shipped_count}}
+        - Messages received: {{message_count}}
+
+        Keep up the great work!
+      callToAction:
+        text: "View Full Report"
+        url: "https://app.example.com/reports/weekly/{{report_id}}"
+    footer:
+      companyName: "Acme Commerce Inc."
+      address: "123 Market Street, San Francisco, CA 94105"
+      unsubscribeUrl: "https://app.example.com/unsubscribe?token={{unsub_token}}"
+      unsubscribeText: "Unsubscribe from weekly digests"
+    variables:
+      - name: name
+        required: true
+      - name: week_start
+        required: true
+      - name: week_end
+        required: true
+      - name: order_count
+        required: true
+      - name: shipped_count
+        required: true
+      - name: message_count
+        required: true
+      - name: report_id
+        required: true
+      - name: unsub_token
+        required: true
